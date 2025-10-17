@@ -1,0 +1,195 @@
+/* --- Style global --- */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #111;
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+/* --- Container avec effet néon animé --- */
+.container {
+  width: 500px;
+  padding: 40px 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: red;
+  background: linear-gradient(0deg, #000, #272727);
+  border-radius: 10px;
+  border: none;
+  position: relative;
+  font-weight: 900;
+  color: white;
+  cursor: pointer;
+  box-sizing: border-box;
+  text-align: center;
+  transition: .2s;
+
+}
+
+/* --- Bordure animée --- */
+.container::before,
+.container::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  border-radius: 10px;
+  background: linear-gradient(45deg,
+    #fb0094, #0000ff, #00ff00, #ffff00, #ff0000,
+    #fb0094, #0000ff, #00ff00, #ffff00, #ff0000);
+  background-size: 400%;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  z-index: -1;
+  animation: steam 20s linear infinite;
+}
+
+.container::after {
+  filter: blur(100px);
+}
+
+/* --- Animation du contour --- */
+@keyframes steam {
+  0% { background-position: 0 0; }
+  50% { background-position: 400% 0; }
+  100% { background-position: 0 0; }
+}
+
+/* --- Titre --- */
+.titel h1 {
+  margin-bottom: 25px;
+  font-size: 28px;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+/* --- Formulaire --- */
+form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+label {
+  text-align: left;
+  margin-bottom: 5px;
+  color: #ddd;
+  font-weight: 500;
+}
+
+input {
+  padding: 10px;
+  margin-bottom: 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #1e1e1e;
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus {
+  background-color: #2d2d2d;
+  box-shadow: 0 0 8px #00ffcc;
+}
+
+/* --- Bouton --- */
+button {
+  background: linear-gradient(45deg, #00ffcc, #0099ff);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #00ffff;
+}
+
+/* --- Lien d'inscription --- */
+p {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+a {
+  color: #00ffcc;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+a:hover {
+  color: #74b9ff;
+}
+
+
+.message {
+    padding: 10px;
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #fff;
+}
+
+th {
+    background-color: #000;
+}
+
+a {
+  color: #00ffcc;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+a:hover {
+  color: #74b9ff;
+}
+
+.erreurs {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 10px;
+    border: 1px solid #f5c6cb;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.erreurs ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.erreurs li {
+    margin-bottom: 5px;
+}
+
+.erreurs h3 {
+    margin-top: 0;
+    color: #721c24;
+}
